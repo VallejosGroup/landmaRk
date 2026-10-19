@@ -123,7 +123,7 @@ lp <- predict(fit_baseline, type = "lp")
 ova$PI <- lp - mean(lp)
 c(mean = mean(ova$PI), sd = sd(ova$PI))
 #>          mean            sd 
-#> -7.690234e-17  5.911247e-01
+#> -7.865523e-17  5.911247e-01
 ```
 
 ## Setting up the landmark analysis
