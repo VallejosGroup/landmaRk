@@ -108,6 +108,63 @@ test_that("Validity checks for LandmarkAnalysis class work", {
   )
 })
 
+test_that("data_dynamic is optional for analyses with no time-varying covariates", {
+  data(epileptic)
+
+  epileptic_dfs <- split_wide_df(
+    epileptic,
+    ids = "id",
+    times = "time",
+    static = c(
+      "with.time",
+      "with.status",
+      "treat",
+      "age",
+      "gender",
+      "learn.dis"
+    ),
+    dynamic = c("dose"),
+    measurement_name = "value"
+  )
+
+  static <- epileptic_dfs$df_static
+
+  # Omitted entirely
+  x_omitted <- LandmarkAnalysis(
+    data_static = static,
+    event_indicator = "with.status",
+    ids = "id",
+    event_time = "with.time",
+    times = "time",
+    measurements = "value"
+  )
+  expect_length(x_omitted@data_dynamic, 0)
+
+  # Explicit NULL
+  x_null <- LandmarkAnalysis(
+    data_static = static,
+    data_dynamic = NULL,
+    event_indicator = "with.status",
+    ids = "id",
+    event_time = "with.time",
+    times = "time",
+    measurements = "value"
+  )
+  expect_length(x_null@data_dynamic, 0)
+
+  # Usable downstream with the no-dynamic-covariate survival-only pipeline
+  x_omitted <- x_omitted |>
+    compute_risk_sets(365.25) |>
+    fit_survival(
+      formula = Surv(event_time, event_status) ~ treat + age,
+      landmarks = 365.25,
+      horizons = 2 * 365.25,
+      method = "coxph"
+    ) |>
+    predict_survival(landmarks = 365.25, horizons = 2 * 365.25)
+  expect_s3_class(x_omitted@survival_fits[["365.25-730.5"]], "coxph")
+})
+
 test_that("Character covariates are converted to factor", {
   # Data manipulation
   data(epileptic)

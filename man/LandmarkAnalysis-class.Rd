@@ -14,8 +14,9 @@ S4 class for performing a landmarking analysis
 
 \item{\code{data_static}}{A data frame containing subject ids, static covariates,}
 
-\item{\code{data_dynamic}}{Data frame in long format with subject ids, measurement
-values, measurement times and measurement name.}
+\item{\code{data_dynamic}}{Named list of data frames in long format with subject
+ids, measurement values and measurement times, one per time-varying
+covariate. An empty list if the analysis has no time-varying covariates.}
 
 \item{\code{event_indicator}}{Name of the column indicating event or censoring.}
 

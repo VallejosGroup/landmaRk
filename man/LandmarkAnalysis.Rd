@@ -6,7 +6,7 @@
 \usage{
 LandmarkAnalysis(
   data_static,
-  data_dynamic,
+  data_dynamic = NULL,
   event_indicator,
   ids,
   event_time,
@@ -19,8 +19,10 @@ LandmarkAnalysis(
 \arguments{
 \item{data_static}{A data frame containing subject ids, static covariates,}
 
-\item{data_dynamic}{Data frame in long format with subject ids, measurement
-values, measurement times and measurement name.}
+\item{data_dynamic}{Named list of data frames in long format with subject
+ids, measurement values and measurement times, one per time-varying
+covariate. Optional: omit or set to \code{NULL} (default) for a
+landmarking analysis with no time-varying covariates.}
 
 \item{event_indicator}{Name of the column indicating event or censoring.}
 

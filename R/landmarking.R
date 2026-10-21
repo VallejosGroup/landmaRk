@@ -3,8 +3,9 @@
 #' @slot landmarks A numeric vector of landmark times.
 #' @slot data_static A data frame containing subject ids, static covariates,
 #     censoring indicators  and event times.
-#' @slot data_dynamic Data frame in long format with subject ids, measurement
-#'  values, measurement times and measurement name.
+#' @slot data_dynamic Named list of data frames in long format with subject
+#'  ids, measurement values and measurement times, one per time-varying
+#'  covariate. An empty list if the analysis has no time-varying covariates.
 #' @slot event_indicator Name of the column indicating event or censoring.
 #' @slot ids Name of the column indicating subject ids.
 #' @slot times Name of the column indicating observation time in
@@ -87,7 +88,7 @@ setClass(
 # @returns TRUE if the input is valid, else a description of the problem
 setValidity("LandmarkAnalysis", function(object) {
   error_str <- NULL
-  if (is.null(names(object@data_dynamic))) {
+  if (length(object@data_dynamic) > 0 && is.null(names(object@data_dynamic))) {
     error_str <- c(
       error_str,
       "@data_dynamic must be a named list of dataframes"
@@ -141,8 +142,10 @@ setValidity("LandmarkAnalysis", function(object) {
 #'
 #' @param data_static A data frame containing subject ids, static covariates,
 #     censoring indicators  and event times.
-#' @param data_dynamic Data frame in long format with subject ids, measurement
-#'  values, measurement times and measurement name.
+#' @param data_dynamic Named list of data frames in long format with subject
+#'  ids, measurement values and measurement times, one per time-varying
+#'  covariate. Optional: omit or set to \code{NULL} (default) for a
+#'  landmarking analysis with no time-varying covariates.
 #' @param event_indicator  Name of the column indicating event or censoring.
 #' @param ids Name of the column indicating subject ids.
 #' @param event_time Name of the column indicating time of the event/censoring.
@@ -160,7 +163,7 @@ setValidity("LandmarkAnalysis", function(object) {
 #' @export
 LandmarkAnalysis <- function(
   data_static,
-  data_dynamic,
+  data_dynamic = NULL,
   event_indicator,
   ids,
   event_time,
@@ -169,6 +172,11 @@ LandmarkAnalysis <- function(
   censor_at_landmark = TRUE,
   K = 1
 ) {
+  # No time-varying covariates: normalise to an empty, named list
+  if (is.null(data_dynamic)) {
+    data_dynamic <- list()
+  }
+
   # Find out static covariates of type characters
   char_columns <- names(which(sapply(data_static, class) == "character"))
   # Convert all character static covariates to factor, and raise a message
