@@ -762,30 +762,36 @@ setMethod(
     message(paste0("Pruning landmark time ", landmark, "."))
 
     # Prune survival predictions
-    model_names <- which(startsWith(
-      names(x@survival_predictions),
-      paste0(landmark, "-")
-    ))
-    if (length(model_names) > 0) {
-      x@survival_predictions[model_names] <- NULL
+    if (length(x@survival_predictions) > 0) {
+      model_names <- which(startsWith(
+        names(x@survival_predictions),
+        paste0(landmark, "-")
+      ))
+      if (length(model_names) > 0) {
+        x@survival_predictions[model_names] <- NULL
+      }
     }
 
     # Prune survival model fits
-    model_names <- which(startsWith(
-      names(x@survival_fits),
-      paste0(landmark, "-")
-    ))
-    if (length(model_names) > 0) {
-      x@survival_fits[model_names] <- NULL
+    if (length(x@survival_fits) > 0) {
+      model_names <- which(startsWith(
+        names(x@survival_fits),
+        paste0(landmark, "-")
+      ))
+      if (length(model_names) > 0) {
+        x@survival_fits[model_names] <- NULL
+      }
     }
 
     # Prune survival datasets
-    model_names <- which(startsWith(
-      names(x@survival_datasets),
-      paste0(landmark, "-")
-    ))
-    if (length(model_names) > 0) {
-      x@survival_datasets[[model_names]] <- NULL
+    if (length(x@survival_datasets) > 0) {
+      model_names <- which(startsWith(
+        names(x@survival_datasets),
+        paste0(landmark, "-")
+      ))
+      if (length(model_names) > 0) {
+        x@survival_datasets[[model_names]] <- NULL
+      }
     }
 
     # Prune longitudinal predictions
@@ -798,6 +804,29 @@ setMethod(
     model_name <- which(names(x@longitudinal_fits) == landmark)
     if (length(model_name) > 0) {
       x@longitudinal_fits[model_name] <- NULL
+    }
+
+    # Prune superlandmark slots
+    superlandmark_slots <- c(
+      "superlandmark_datasets",
+      "superlandmark_datasets_test",
+      "superlandmark_fits",
+      "superlandmark_predictions",
+      "superlandmark_predictions_test"
+    )
+    for (slot_name in superlandmark_slots) {
+      model_names <- names(slot(x, slot_name))
+      if (length(model_names) > 0) {
+        landmark_sets <- strsplit(sub("-[^-]*$", "", model_names), ",")
+        matches <- which(vapply(
+          landmark_sets,
+          function(landmark_set) landmark %in% landmark_set,
+          logical(1)
+        ))
+        if (length(matches) > 0) {
+          slot(x, slot_name)[matches] <- NULL
+        }
+      }
     }
 
     # Prune risk sets
