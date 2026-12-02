@@ -6,7 +6,7 @@
 
 ## New Features
 
-* Superlandmarking analyses suported via `fit_superlandmark()` and
+* Superlandmarking analyses supported via `fit_superlandmark()` and
   `predict_superlandmark()` methods.
 * `plot_hazard_ratio()` method to visualise hazard ratio values
   across landmark times.
