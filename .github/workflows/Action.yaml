@@ -61,10 +61,6 @@ jobs:
           submodules: recursive
       - uses: r-lib/actions/setup-r@v2
 
-      - name: Install ICU development libraries
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libicu-dev
-
       - uses: r-lib/actions/setup-pandoc@v2
         with:
           pandoc-version: 'latest' # The pandoc version to download (if necessary) and use.
@@ -88,7 +84,7 @@ jobs:
             "stringi",
             lib = lib,
             type = "source",
-            configure.args = "--with-ICU-bundle"
+            configure.args = "--disable-pkg-config"
           )
         shell: Rscript {0}
 
