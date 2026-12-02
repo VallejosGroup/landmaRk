@@ -72,7 +72,9 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           cache: ${{ matrix.config.os != 'macOS-latest' }}
-          cache-version: 3
+          # Invalidate cached stringi builds that may be linked against an
+          # ICU version no longer present on the GitHub Actions runner.
+          cache-version: 4
           extra-packages: any::rcmdcheck
 
       - name: Rebuild stringi against runner ICU
