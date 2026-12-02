@@ -8,7 +8,7 @@
   "codeRepository": "https://github.com/VallejosGroup/landmaRk",
   "issueTracker": "https://github.com/VallejosGroup/landmaRk/issues",
   "license": "https://spdx.org/licenses/GPL-3.0",
-  "version": "0.1.4.9000",
+  "version": "0.1.4",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
