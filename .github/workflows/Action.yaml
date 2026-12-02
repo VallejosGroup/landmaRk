@@ -79,7 +79,12 @@ jobs:
 
       - name: Rebuild stringi against runner ICU
         if: runner.os == 'Linux'
-        run: install.packages("stringi", type = "source")
+        run: |
+          lib <- .libPaths()[1]
+          if ("stringi" %in% rownames(installed.packages(lib.loc = lib))) {
+            remove.packages("stringi", lib = lib)
+          }
+          install.packages("stringi", lib = lib, type = "source")
         shell: Rscript {0}
 
       - name: Check
