@@ -1,7 +1,5 @@
 # landmaRk
 
-# landmaRk
-
 # landmaRk 0.1.4
 
 ## New Features
