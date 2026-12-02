@@ -10,7 +10,7 @@
   across landmark times.
 * `fit_survival()` now supports Fine-Gray models for competing
   risk analyses.
-* Example dataset are added (from the archived package `dynpred`).
+* Example datasets are added (from the archived package `dynpred`).
 * Non-converging Cox model fits are detected and handled explicitly.
 * Non-converging LME model fits are detected and handled explicitly.
 
