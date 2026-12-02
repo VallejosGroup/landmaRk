@@ -77,14 +77,19 @@ jobs:
           cache-version: 4
           extra-packages: any::rcmdcheck
 
-      - name: Rebuild stringi against runner ICU
+      - name: Rebuild stringi with bundled ICU
         if: runner.os == 'Linux'
         run: |
           lib <- .libPaths()[1]
           if ("stringi" %in% rownames(installed.packages(lib.loc = lib))) {
             remove.packages("stringi", lib = lib)
           }
-          install.packages("stringi", lib = lib, type = "source")
+          install.packages(
+            "stringi",
+            lib = lib,
+            type = "source",
+            configure.args = "--with-ICU-bundle"
+          )
         shell: Rscript {0}
 
       - name: Check
