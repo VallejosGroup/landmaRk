@@ -32,8 +32,10 @@ $s + w$ by fitting a survival (typically Cox) model to the risk set still at ris
 Optionally, the dataset is administratively censored at $s + w$.
 $$
 h(t \mid x, s, w) = h_0(t \mid s, w) \exp(x^\top \beta_{LM}), \qquad
-s \le t \le s + w.
+s \le t \le s + w,
 $$
+where $x$ is a vector of static covariates
+and $\beta_{\text{LM}}$ is the vector of parameters characterising the Cox model.
 Repeating this at a grid of landmark times $s_1, \dots, s_L$ gives landmark-specific
 estimate of $\beta_{LM}$ per landmark (the "Crude" estimates below).
 
@@ -46,22 +48,14 @@ h(t \mid x, s, w) = h_0(t \mid s, w) \exp\{x^\top \beta_{LM}(s)\}, \qquad
 s \le t \le s + w, 
 $$
 $$
-\beta_{LM}(s) = \sum_{j=1}^{m_b} \gamma_j f_j(s).
+\beta_{LM}(s) = \sum_{j=1}^{m_b} \gamma_j f_j(s),
 $$
-Fitting this is a single Cox model stratified on $s$ (giving every landmark
-its own baseline hazard $h_0(t \mid s, w)$) with covariate $\times f_j(s)$
-interaction terms for $\hat\gamma$ — exactly what the `formula` argument of
-`fit_superlandmark()` specifies directly, via `strata(LM)` and
-`covariate:f_j(LM)` terms.
+where $m_b$ is the number of basis functions $f_1(s), \dots, f_{m_b}(s)$, 
+and every covariate in $z$ has interaction terms with each basis function.
+The Cox model stratified on $s$ (thus giving every landmark
+its own baseline hazard $h_0(t \mid s, w)$).
 
-The stratified baseline $h_0(t \mid s, w)$ is only defined at the
-landmark times actually used for fitting. Instead, the following equation lets a single
-baseline hazard vary smoothly with $s$ too:
-$$
-h_0(t \mid s, w) = h_0(t) \exp\{\theta(s)\}, \qquad
-\theta(s) = \sum_{j=1}^{m_h} \eta_j g_j(s), 
-$$
-for basis functions $g_j$ standardized so that $g_j(s_1) = 0$. 
+# Example: ovarian cancer dataset
 
 The outcome of interest is overall survival. Following Section 7.2 of van Houwelingen and Putter,
 the predictor is a single
@@ -69,8 +63,6 @@ prognostic index summarizing a patient's clinical risk factors at baseline, and 
 $w = 3$ years following each landmark time. The 
 superlandmarking approach is used because the proportional hazard assumption
 does not hold here.
-
-# Example: ovarian cancer dataset
 
 ```{r str-ova}
 data(ova)

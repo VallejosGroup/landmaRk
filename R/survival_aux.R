@@ -114,10 +114,7 @@
     )
   )
 
-  # `fgwt` is looked up as a column of `finegray_data` (as in
-  # ?survival::finegray's own example); it must be referenced directly rather
-  # than via a local variable, since coxph() re-evaluates the `weights`
-  # argument against `data`, not against this function's environment.
+  # `fgwt` is looked up as a column of `finegray_data`
   withCallingHandlers(
     survival::coxph(
       finegray_formula,

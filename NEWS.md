@@ -1,5 +1,24 @@
 # landmaRk
 
+# landmaRk 0.1.4
+
+## New Features
+
+* Superlandmarking analyses supported via `fit_superlandmark()` and
+  `predict_superlandmark()` methods.
+* `plot_hazard_ratio()` method to visualise hazard ratio values
+  across landmark times.
+* `fit_survival()` now supports Fine-Gray models for competing
+  risk analyses.
+* Example datasets are added (from the archived package `dynpred`).
+* Non-converging Cox model fits are detected and handled explicitly.
+* Non-converging LME model fits are detected and handled explicitly.
+
+## Other Changes
+
+* Released pre-print associated with the paper is now cited in the
+  package's description.
+
 # landmaRk 0.1.3 
 
 ## Bug Fixes

@@ -9,7 +9,7 @@ type: software
 license: GPL-3.0-or-later
 title: 'landmaRk: Time-to-Event Landmark Analysis using an Array of Longitudinal and
   Survival Sub-Models'
-version: 0.1.4.9000
+version: 0.1.4
 doi: 10.32614/CRAN.package.landmaRk
 abstract: Provides a modular end-to-end framework for dynamic risk prediction based
   on time-to-event and longitudinal data. This allows flexible specifications for

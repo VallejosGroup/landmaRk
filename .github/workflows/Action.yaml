@@ -17,7 +17,7 @@ jobs:
       statuses: write
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
 
@@ -48,18 +48,19 @@ jobs:
           - {os: windows-latest, r: 'release'}
           - {os: macOS-latest, r: 'release'}
           - {os: macOS-latest, r: 'devel'}
-          - {os: ubuntu-latest, r: 'release', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest"}
-          - {os: ubuntu-latest, r: 'oldrel-1', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest"}
-          - {os: ubuntu-latest, r: 'oldrel-2', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest"}
+          - {os: ubuntu-24.04, r: 'release', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest"}
+          - {os: ubuntu-24.04, r: 'oldrel-1', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest"}
+          - {os: ubuntu-24.04, r: 'oldrel-2', rspm: "https://packagemanager.rstudio.com/cran/__linux__/noble/latest"}
 
     env:
       R_REMOTES_NO_ERRORS_FROM_WARNINGS: true
       RSPM: ${{ matrix.config.rspm }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
       - uses: r-lib/actions/setup-r@v2
+
       - uses: r-lib/actions/setup-pandoc@v2
         with:
           pandoc-version: 'latest' # The pandoc version to download (if necessary) and use.
@@ -67,8 +68,25 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           cache: ${{ matrix.config.os != 'macOS-latest' }}
-          cache-version: 2
+          # Invalidate cached stringi builds that may be linked against an
+          # ICU version no longer present on the GitHub Actions runner.
+          cache-version: 4
           extra-packages: any::rcmdcheck
+
+      - name: Rebuild stringi with bundled ICU
+        if: runner.os == 'Linux'
+        run: |
+          lib <- .libPaths()[1]
+          if ("stringi" %in% rownames(installed.packages(lib.loc = lib))) {
+            remove.packages("stringi", lib = lib)
+          }
+          install.packages(
+            "stringi",
+            lib = lib,
+            type = "source",
+            configure.args = "--disable-pkg-config"
+          )
+        shell: Rscript {0}
 
       - name: Check
         run: rcmdcheck::rcmdcheck(args = c("--no-manual", "--as-cran"), error_on = "warning", check_dir = "check")
@@ -123,11 +141,11 @@ jobs:
   pkgdown:
     needs: [R-CMD-check]
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
       - uses: r-lib/actions/setup-pandoc@v2

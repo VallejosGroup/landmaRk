@@ -1,6 +1,6 @@
 Package: landmaRk
 Title: Time-to-Event Landmark Analysis using an Array of Longitudinal and Survival Sub-Models
-Version: 0.1.4.9000
+Version: 0.1.4
 Authors@R: c(
     person("Victor", "Velasco-Pardo", , "vvelasco@ed.ac.uk",
            role = c("aut", "cre"), comment = c(ORCID = "0000-0002-7166-1573")),
@@ -16,7 +16,7 @@ Description: Provides a modular end-to-end framework for dynamic risk prediction
   for the longitudinal and survival sub-models. The 'landmaRk' package enables
   reproducible benchmarks of different model choices, including cross-validation
   to assess out-of-sample predictive performance. Methods are described in 
-  Velasco-Pardo, et al. (2026) <arXiv:2606.24678>.
+  Velasco-Pardo, et al. (2026) <doi:10.48550/arXiv.2606.24678>.
 License: GPL (>= 3)
 BugReports: https://github.com/VallejosGroup/landmaRk/issues
 Encoding: UTF-8
