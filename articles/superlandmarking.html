@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">landmaRk</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -89,10 +89,13 @@ Cox) model to the risk set still at risk at <span class="math inline">\(s\)</spa
 administratively censored at <span class="math inline">\(s + w\)</span>.
 <span class="math display">\[
 h(t \mid x, s, w) = h_0(t \mid s, w) \exp(x^\top \beta_{LM}), \qquad
-s \le t \le s + w.
-\]</span> Repeating this at a grid of landmark times <span class="math inline">\(s_1, \dots, s_L\)</span> gives landmark-specific
-estimate of <span class="math inline">\(\beta_{LM}\)</span> per landmark
-(the “Crude” estimates below).</p>
+s \le t \le s + w,
+\]</span> where <span class="math inline">\(x\)</span> is a vector of
+static covariates and <span class="math inline">\(\beta_{\text{LM}}\)</span> is the vector of
+parameters characterising the Cox model. Repeating this at a grid of
+landmark times <span class="math inline">\(s_1, \dots, s_L\)</span>
+gives landmark-specific estimate of <span class="math inline">\(\beta_{LM}\)</span> per landmark (the “Crude”
+estimates below).</p>
 <p>Superlandmarking instead pools every landmark-specific dataset into a
 single stacked superdataset, and lets <span class="math inline">\(\beta_{LM}\)</span> vary smoothly with <span class="math inline">\(s\)</span> via a basis expansion rather than being
 re-estimated independently at each landmark: <span class="math display">\[
@@ -100,33 +103,23 @@ h(t \mid x, s, w) = h_0(t \mid s, w) \exp\{x^\top \beta_{LM}(s)\},
 \qquad
 s \le t \le s + w,
 \]</span> <span class="math display">\[
-\beta_{LM}(s) = \sum_{j=1}^{m_b} \gamma_j f_j(s).
-\]</span> Fitting this is a single Cox model stratified on <span class="math inline">\(s\)</span> (giving every landmark its own baseline
-hazard <span class="math inline">\(h_0(t \mid s, w)\)</span>) with
-covariate <span class="math inline">\(\times f_j(s)\)</span> interaction
-terms for <span class="math inline">\(\hat\gamma\)</span> — exactly what
-the <code>formula</code> argument of <code><a href="../reference/fit_superlandmark.html">fit_superlandmark()</a></code>
-specifies directly, via <code>strata(LM)</code> and
-<code>covariate:f_j(LM)</code> terms.</p>
-<p>The stratified baseline <span class="math inline">\(h_0(t \mid s,
-w)\)</span> is only defined at the landmark times actually used for
-fitting. Instead, the following equation lets a single baseline hazard
-vary smoothly with <span class="math inline">\(s\)</span> too: <span class="math display">\[
-h_0(t \mid s, w) = h_0(t) \exp\{\theta(s)\}, \qquad
-\theta(s) = \sum_{j=1}^{m_h} \eta_j g_j(s),
-\]</span> for basis functions <span class="math inline">\(g_j\)</span>
-standardized so that <span class="math inline">\(g_j(s_1) =
-0\)</span>.</p>
+\beta_{LM}(s) = \sum_{j=1}^{m_b} \gamma_j f_j(s),
+\]</span> where <span class="math inline">\(m_b\)</span> is the number
+of basis functions <span class="math inline">\(f_1(s), \dots,
+f_{m_b}(s)\)</span>, and every covariate in <span class="math inline">\(z\)</span> has interaction terms with each basis
+function. The Cox model stratified on <span class="math inline">\(s\)</span> (thus giving every landmark its own
+baseline hazard <span class="math inline">\(h_0(t \mid s,
+w)\)</span>).</p>
+</div>
+<div class="section level2">
+<h2 id="example-ovarian-cancer-dataset">Example: ovarian cancer dataset<a class="anchor" aria-label="anchor" href="#example-ovarian-cancer-dataset"></a>
+</h2>
 <p>The outcome of interest is overall survival. Following Section 7.2 of
 van Houwelingen and Putter, the predictor is a single prognostic index
 summarizing a patient’s clinical risk factors at baseline, and the
 prediction window is <span class="math inline">\(w = 3\)</span> years
 following each landmark time. The superlandmarking approach is used
 because the proportional hazard assumption does not hold here.</p>
-</div>
-<div class="section level2">
-<h2 id="example-ovarian-cancer-dataset">Example: ovarian cancer dataset<a class="anchor" aria-label="anchor" href="#example-ovarian-cancer-dataset"></a>
-</h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">ova</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">ova</span><span class="op">)</span></span>
@@ -205,7 +198,7 @@ superlandmarking models.</p>
 <span><span class="va">ova</span><span class="op">$</span><span class="va">PI</span> <span class="op">&lt;-</span> <span class="va">lp</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">lp</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">ova</span><span class="op">$</span><span class="va">PI</span><span class="op">)</span>, sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">ova</span><span class="op">$</span><span class="va">PI</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          mean            sd </span></span>
-<span><span class="co">#&gt; -7.865523e-17  5.911247e-01</span></span></code></pre></div>
+<span><span class="co">#&gt; -7.690234e-17  5.911247e-01</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="setting-up-the-landmark-analysis">Setting up the landmark analysis<a class="anchor" aria-label="anchor" href="#setting-up-the-landmark-analysis"></a>

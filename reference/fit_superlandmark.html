@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">landmaRk</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,8 +111,8 @@ dataset.</p></dd>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function implements "superlandmarking": a single Cox model is fitted to a
-"superdataset" subjects are present as many times as
-<code>landmarks</code> they are at risk. The landmark time is available to <code>formula</code> as
+"superdataset" in which subjects are present once for every
+landmark at which they are at risk. The landmark time is available to <code>formula</code> as
 the <code>LM</code> column, so that covariate effects and/or the baseline
 hazard can be allowed to vary with landmark time (via an interaction term with
 covariates f(LM), or <code>strata(LM)</code>).</p>

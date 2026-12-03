@@ -19,28 +19,24 @@ Landmarking produces a prediction from landmark time \\s\\ up to horizon
 \\s + w\\ by fitting a survival (typically Cox) model to the risk set
 still at risk at \\s\\. Optionally, the dataset is administratively
 censored at \\s + w\\. \\ h(t \mid x, s, w) = h_0(t \mid s, w)
-\exp(x^\top \beta\_{LM}), \qquad s \le t \le s + w. \\ Repeating this at
-a grid of landmark times \\s_1, \dots, s_L\\ gives landmark-specific
-estimate of \\\beta\_{LM}\\ per landmark (the “Crude” estimates below).
+\exp(x^\top \beta\_{LM}), \qquad s \le t \le s + w, \\ where \\x\\ is a
+vector of static covariates and \\\beta\_{\text{LM}}\\ is the vector of
+parameters characterising the Cox model. Repeating this at a grid of
+landmark times \\s_1, \dots, s_L\\ gives landmark-specific estimate of
+\\\beta\_{LM}\\ per landmark (the “Crude” estimates below).
 
 Superlandmarking instead pools every landmark-specific dataset into a
 single stacked superdataset, and lets \\\beta\_{LM}\\ vary smoothly with
 \\s\\ via a basis expansion rather than being re-estimated independently
 at each landmark: \\ h(t \mid x, s, w) = h_0(t \mid s, w) \exp\\x^\top
 \beta\_{LM}(s)\\, \qquad s \le t \le s + w, \\ \\ \beta\_{LM}(s) =
-\sum\_{j=1}^{m_b} \gamma_j f_j(s). \\ Fitting this is a single Cox model
-stratified on \\s\\ (giving every landmark its own baseline hazard
-\\h_0(t \mid s, w)\\) with covariate \\\times f_j(s)\\ interaction terms
-for \\\hat\gamma\\ — exactly what the `formula` argument of
-[`fit_superlandmark()`](https://vallejosgroup.github.io/landmaRk/reference/fit_superlandmark.md)
-specifies directly, via `strata(LM)` and `covariate:f_j(LM)` terms.
+\sum\_{j=1}^{m_b} \gamma_j f_j(s), \\ where \\m_b\\ is the number of
+basis functions \\f_1(s), \dots, f\_{m_b}(s)\\, and every covariate in
+\\z\\ has interaction terms with each basis function. The Cox model
+stratified on \\s\\ (thus giving every landmark its own baseline hazard
+\\h_0(t \mid s, w)\\).
 
-The stratified baseline \\h_0(t \mid s, w)\\ is only defined at the
-landmark times actually used for fitting. Instead, the following
-equation lets a single baseline hazard vary smoothly with \\s\\ too: \\
-h_0(t \mid s, w) = h_0(t) \exp\\\theta(s)\\, \qquad \theta(s) =
-\sum\_{j=1}^{m_h} \eta_j g_j(s), \\ for basis functions \\g_j\\
-standardized so that \\g_j(s_1) = 0\\.
+## Example: ovarian cancer dataset
 
 The outcome of interest is overall survival. Following Section 7.2 of
 van Houwelingen and Putter, the predictor is a single prognostic index
@@ -48,8 +44,6 @@ summarizing a patient’s clinical risk factors at baseline, and the
 prediction window is \\w = 3\\ years following each landmark time. The
 superlandmarking approach is used because the proportional hazard
 assumption does not hold here.
-
-## Example: ovarian cancer dataset
 
 ``` r
 
@@ -123,7 +117,7 @@ lp <- predict(fit_baseline, type = "lp")
 ova$PI <- lp - mean(lp)
 c(mean = mean(ova$PI), sd = sd(ova$PI))
 #>          mean            sd 
-#> -7.865523e-17  5.911247e-01
+#> -7.690234e-17  5.911247e-01
 ```
 
 ## Setting up the landmark analysis

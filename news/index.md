@@ -1,5 +1,27 @@
 # Changelog
 
+## landmaRk 0.1.4
+
+### New Features
+
+- Superlandmarking analyses supported via
+  [`fit_superlandmark()`](https://vallejosgroup.github.io/landmaRk/reference/fit_superlandmark.md)
+  and
+  [`predict_superlandmark()`](https://vallejosgroup.github.io/landmaRk/reference/predict_superlandmark.md)
+  methods.
+- [`plot_hazard_ratio()`](https://vallejosgroup.github.io/landmaRk/reference/plot_hazard_ratio.md)
+  method to visualise hazard ratio values across landmark times.
+- [`fit_survival()`](https://vallejosgroup.github.io/landmaRk/reference/fit_survival.md)
+  now supports Fine-Gray models for competing risk analyses.
+- Example datasets are added (from the archived package `dynpred`).
+- Non-converging Cox model fits are detected and handled explicitly.
+- Non-converging LME model fits are detected and handled explicitly.
+
+### Other Changes
+
+- Released pre-print associated with the paper is now cited in the
+  package’s description.
+
 ## landmaRk 0.1.3
 
 CRAN release: 2026-07-02

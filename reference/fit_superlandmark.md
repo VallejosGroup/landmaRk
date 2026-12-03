@@ -64,8 +64,8 @@ An object of class
 ## Details
 
 This function implements "superlandmarking": a single Cox model is
-fitted to a "superdataset" subjects are present as many times as
-`landmarks` they are at risk. The landmark time is available to
+fitted to a "superdataset" in which subjects are present once for every
+landmark at which they are at risk. The landmark time is available to
 `formula` as the `LM` column, so that covariate effects and/or the
 baseline hazard can be allowed to vary with landmark time (via an
 interaction term with covariates f(LM), or `strata(LM)`).
